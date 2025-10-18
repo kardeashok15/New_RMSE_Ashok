@@ -1,0 +1,90 @@
+in registermodel.py
+
+def getTempRelevantPersonal(self,mdlId,UserType):
+        mdlusers=""
+        strQ=" select concat(Users.U_FName ,' ', users.U_LName) uname from temp_Mdl_Relevant_personnel mdl_users,Users where mdl_id='"+ mdlId +"'"
+        strQ+=" and mdl_users.u_id= users.u_Aid and u_type='"+ UserType +"'"
+        dtusers=  self.objdbops.getTable(strQ) 
+        if dtusers.empty == False:
+            mdlusers=dtusers['uname'].tolist()
+            mdlusers=', '.join([str(elem) for elem in mdlusers])
+        del dtusers
+        return mdlusers
+
+def getTempMdlDependencies(self,MdlId):
+        # strQ="select Mdl_Dwstream_Label,Mdl_Upstream_Label  from Mdl_Dependencies mdl_depn left join Mdl_Dwstream mdl_dwstr  on"
+        # strQ+=" DwstrmMdl= Mdl_Dwstream_AID left join Mdl_Upstream    on"
+        # strQ+=" Mdl_Upstream_AID=DwstrmMdl where mdl_id='" + MdlId + "' "
+        strQ =" select DwstrmMdl Mdl_Dwstream_Label,UpstrmMdl Mdl_Upstream_Label  from Temp_Mdl_Dependencies mdl_depn where mdl_id='" + MdlId + "' "
+        tableResult =self.objdbops.getTable(strQ) 
+        if tableResult.empty == False:
+            mdldata= tableResult.to_json(orient='index')
+            del tableResult
+            return json.loads(mdldata) 
+        else:
+            return '' 
+
+def getTempPerfomanceMonitor(self,MdlId):
+        strQ="select Mdl_Montr_Freq_Label ,perf_mon.* from Temp_Mdl_Performance_Monitor perf_mon left join Mdl_Montr_Freq freq_mst "
+        strQ+=" on Mdl_Montr_Freq_AID=Monr_Freq where mdl_id='"+MdlId+"'"
+        tableResult =self.objdbops.getTable(strQ)
+        mdldata= tableResult.to_json(orient='index')
+        del tableResult
+        return json.loads(mdldata)  
+
+def getTempModelById(self,mdlId):        
+        strQ="select isnull(Mdl_Risk_Label,'') Mdl_Risk_Label,isnull(Intrinsic_Label,'') Intrinsic_Label,"
+        strQ+=" isnull(Reliance_Label,'') Reliance_Label,isnull(Materiality_Label,'') Materiality_Label, mdl_overview.*,"
+        strQ+=" isnull(mdl_risks.Risk_Mtgn,'') Risk_Mtgn,isnull(mdl_risks.Fair_Lndg,'') Fair_Lndg ,format(mdl_overview.adddate,'MM/dd/yyyy') regdate from("
+        strQ+=" select Mdl_Src_Label,Mdl_Use_Freq_Label,Prd_Addr_Label,mdl_oview.*,Mdl_Type_Label,Dept_Label from  Department dept, "         
+        strQ+=" Model_Source_Master mdl_src_mst, Temp_Mdl_OverView mdl_oview left join Model_Type_Master mdl_ty_mstr on mdl_type=mdl_ty_mstr.Mdl_Type_AID\
+                left join Model_Use_Freq_Master mdl_use_freq_mst on  mdl_use_freq_mst.Mdl_Use_Freq_AID=usgFreq\
+                left join Prd_Addr_Master prd_addr_mst on  prd_addr_mst.Prd_Addr_AID=prctAddr "
+        strQ+=" where   mdl_oview.mdl_id='"+ mdlId +"' and department=dept.Dept_AID and Mdl_Scr_AID=Mdl_Source" 
+        strQ+=" )mdl_overview left join"
+        strQ+=" ("
+        strQ+=" select isnull(Mdl_Risk_Label,'') Mdl_Risk_Label,isnull(Intrinsic_Label,'') Intrinsic_Label,isnull(Reliance_Label,'') Reliance_Label,isnull(Materiality_Label,'') Materiality_Label,mdl_risks.* from  Mdl_Risks mdl_risks left join  Mdl_Risk_Master mdl_risks_mst  "
+        strQ+=" on Mdl_Risk_AID=mdl_risks left join Intrinsic_Master on Intrinsic_AID=Intr_Risk" 
+        strQ+=" left join Reliance_Master on Reliance_AID=Reliance   left join Materiality_Master on Materiality_AID =Materiality"
+        strQ+=" ) mdl_risks"
+        strQ+=" on mdl_overview.Mdl_Id =mdl_risks.Mdl_Id  where mdl_overview.mdl_id='"+ mdlId +"'"
+        strQ+=" order by mdl_overview.adddate"
+       
+        tableResult =self.objdbops.getTable(strQ)
+        mdldata= tableResult.to_json(orient='index')
+        del tableResult
+        return json.loads(mdldata) 
+-------------------------------------------------------------------------------------------------------
+in rmseviews.py
+
+
+class getTempMdlDetailsById(APIView):
+    permission_classes=[IsAuthenticated] 
+    def get(self,request):
+        try:
+            mdl_id =request.data.get('mdlId', 'False') 
+            objMdlRelvPern=MdlRelevantPersonnel()
+
+            Owner=objMdlRelvPern.getTempRelevantPersonal(mdl_id,'Owner')
+
+            Developer=objMdlRelvPern.getTempRelevantPersonal(mdl_id,'Developer')
+
+            User=objMdlRelvPern.getTempRelevantPersonal(mdl_id,'User')
+
+            PrdnSupport=objMdlRelvPern.getTempRelevantPersonal(mdl_id,'PrdnSupport')
+
+            objdependencies=MdlDependenciesCls()
+            dependencies =objdependencies.getTempMdlDependencies(mdl_id) 
+
+            PerformMon=objreg.getTempPerfomanceMonitor(mdl_id)
+            return Response(
+            {'istaken':'true','dependencies':dependencies,'PerformMon':PerformMon,'Owner':Owner,'Developer':Developer,'User':User,
+             'PrdnSupport':PrdnSupport,'mdldata':objreg.getTempModelById(mdl_id)},status=status.HTTP_200_OK)
+        except Exception as e:
+            error_saving(request,e)
+            return Response({'msg':'Error while processing request.'+ str(e)}, status=HTTP_400_BAD_REQUEST)
+----------------------------------------------------------------------------------------------------------
+in rmseurl.py
+
+path('getTempMdlDet/ailsById',getTempMdlDetailsById.as_view(),name='getTempMdlDetailsById'),
+  

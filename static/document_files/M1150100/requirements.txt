@@ -1,0 +1,7 @@
+
+requests 
+numpy 
+pandas
+PyYAML==3.09
+Pygments==1.4
+SQLAlchemy==0.7.1

@@ -1,0 +1,214 @@
+------------------------------frontend_views.py---------------------------------------------
+
+def mdlselectionscreen(request):
+    try:  
+        third_party_api_url = getAPIURL()+'modelOverview/'
+        header = {
+        "Content-Type":"application/json",
+            'Authorization': 'Token '+request.session['accessToken']
+        }
+        response = requests.get(third_party_api_url, headers=header)
+        data = json.loads(response.content)
+        print("response mdloverview--------------------------",data)    
+        return render(request, 'mdlselectionscreen.html',{'data':data})
+    except Exception as e:
+        print('setuppycaret is ',e)
+        print('setuppycaret traceback is ', traceback.print_exc()) 
+
+def checkutype(request):
+    print(request.GET)
+    mdl_id = request.GET.get('mdl_id','False')
+    print("mdl_id",mdl_id)
+    third_party_api_url = getAPIURL()+'MdlRelevantPersonnelAPI/'+mdl_id
+    header = {
+    "Content-Type":"application/json",
+        'Authorization': 'Token '+request.session['accessToken']
+    }
+    response = requests.get(third_party_api_url, headers=header)
+    data = json.loads(response.content)
+    print("response mdlreleventpersonnel--------------------------",data)
+    return JsonResponse({'users':data['users'],'owner':data['owner'],'validator':data['validator']})
+
+def vrsuballocationsave(request):
+    print()
+    mdl_id = request.POST.get('mdl_id','False')
+    userlist = request.POST.getlist('u_type')
+    print("userlist",userlist)
+    str1 = userlist[0]
+    finallist = str1.split(',')
+    print("str",finallist)
+    enddate = request.POST.get('enddate','False')
+    print("endate",enddate)
+    for i in finallist:
+        print("i",i)
+        api_url=getAPIURL()+"VrSubmissionAllocationAPI/"       
+        data_to_save={'mdl_id':mdl_id,
+            'u_aid':i,
+            'enddate':enddate,
+            'addedby':request.session['uid'] 
+        } 
+        header = {
+        "Content-Type":"application/json",
+        'Authorization': 'Token '+request.session['accessToken']
+       }
+        response = requests.post(api_url, data= json.dumps(data_to_save),headers=header)
+            
+    return JsonResponse(json.loads(response.content)) 
+
+def vrsuballocationscreen(request):
+    try:
+        #mdl id with utype owner
+        third_party_api_url = getAPIURL()+'checkutypeowner/'
+        header = {
+        "Content-Type":"application/json",
+            'Authorization': 'Token '+request.session['accessToken']
+        }
+        response = requests.get(third_party_api_url, headers=header)
+        data = json.loads(response.content)
+        print("response  ownertype--------------------------",data)  
+
+    
+        return render(request, 'vrsubmissionallocation.html',{'data':data['data']})
+    except Exception as e:
+        print('setuppycaret is ',e)
+        print('setuppycaret traceback is ', traceback.print_exc()) 
+
+
+def checkutype1(request):
+    print(request.GET)
+    mdl_id = request.GET.get('mdl_id','False')
+    print("mdl_id",mdl_id)
+    third_party_api_url = getAPIURL()+'getutypeselection/'
+    header = {
+    "Content-Type":"application/json",
+        'Authorization': 'Token '+request.session['accessToken']
+    }
+    response = requests.get(third_party_api_url, headers=header)
+    data = json.loads(response.content)
+    print("response usertype selection data--------------------------",data)
+    
+    third_party_api_url = getAPIURL()+'VrSubmissionAllocationAPI/'+mdl_id
+    header = {
+    "Content-Type":"application/json",
+        'Authorization': 'Token '+request.session['accessToken']
+    }
+    response2 = requests.get(third_party_api_url, headers=header)
+    data2 = json.loads(response2.content)
+    print("response usertype selected data2--------------------------",data2['data'])
+
+    return JsonResponse({'users':data,'owner':data2['data']})
+
+def showfrequency(request):
+    try: 
+        #new
+        third_party_api_url = getAPIURL()+'validationReviewFrequency/'
+        header = {
+        "Content-Type":"application/json",
+	    'Authorization': 'Token '+request.session['accessToken']
+        }
+        response = requests.get(third_party_api_url, headers=header)
+        print("response Frequency",response.content)
+
+        # tableResult =objdbops.getTable("select * from Department") 
+        # users = tableResult.to_json(orient='index')
+        # users = json.loads(users)
+        # print("users",users)
+        # del tableResult
+        return render(request, 'validationfrequency.html',{ 'actPage':'Validation Review Frequency','users':json.loads(response.content)})
+    except Exception as e:
+        print('adduser is ',e)
+        print('adduser traceback is ', traceback.print_exc())
+
+def newfrequency(request):
+    try:   
+        return render(request, 'addvalidationfrequency.html',{ 'actPage':'Add Validation Frequency'})
+    except Exception as e:
+        print('adduser is ',e)
+        print('adduser traceback is ', traceback.print_exc())
+
+@api_view(['POST','PUT'])
+def addfrequency(request):
+    try:
+        third_party_api_url = getAPIURL()+'validationReviewFrequency/'
+
+        updated_id = request.POST.get('update_id','False')
+        ModelRisk = request.POST.get('ModelRisk', 'False') 
+        annulrevfreq = request.POST.get('annulrevfreq','False')
+        addedby = 12
+
+        print("request------------------------",updated_id)
+        if updated_id != 'False':
+            third_party_api_url = getAPIURL()+'validationReviewFrequency/'
+            print("third_party_api_url",third_party_api_url)
+            data_to_update = {
+                'model_risk':ModelRisk,
+                'annual_review_frequency':annulrevfreq,
+                'addedby':addedby,
+                'id':updated_id
+            }
+            header = {
+            "Content-Type":"application/json",
+            'Authorization': 'Token '+request.session['accessToken']
+            }
+            response = requests.put(third_party_api_url, data= json.dumps(data_to_update),headers=header)
+            print("response content",response.content,response.status_code)
+            return JsonResponse(json.loads(response.content))
+        else:
+            third_party_api_url = getAPIURL()+'validationReviewFrequency/'
+            data_to_save = {
+                'model_risk':ModelRisk,
+                'annual_review_frequency':annulrevfreq,
+                'addedby':addedby        
+            }
+            header = {
+            "Content-Type":"application/json",
+            'Authorization': 'Token '+request.session['accessToken']
+            }
+            response = requests.post(third_party_api_url, data= json.dumps(data_to_save),headers=header)
+            print("----------------5",json.loads(response.content))
+            print("response content",response.content,response.status_code)
+            return JsonResponse(json.loads(response.content))
+    except requests.exceptions.RequestException as e:
+        return JsonResponse({'message': 'Failed to connect .', 'details': str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+def edit_frequency(request,id):
+    print("edit_frequency",id)
+    try: 
+        third_party_api_url = getAPIURL()+'validationReviewFrequency/'+id
+        header = {
+        "Content-Type":"application/json",
+	    'Authorization': 'Token '+request.session['accessToken']
+        }
+        response = requests.get(third_party_api_url, headers=header)
+        print("response edit frequency--------------------------",response.content)
+        data = json.loads(response.content)
+        modelrisk = data['data'][0]['model_risk']
+        annual_review_frequency = data['data'][0]['annual_review_frequency']
+        # task_function_obj=TaskFunctionMaster.objects.get(task_function_aid=id)
+        # task_function_label=task_function_obj.task_function_label
+        # task_function_description=task_function_obj.task_function_description
+        return render(request, 'addvalidationfrequency.html',{'modelrisk':modelrisk,
+                                                     'annual_review_frequency':annual_review_frequency,'id':id})
+    except Exception as e:
+        print('adduser is ',e) 
+        print('adduser traceback is ', traceback.print_exc()) 
+
+------------------------------Frontend_urls.py-----------------------------------------------------
+
+path('mdlselectionscreen/',rmseviews.mdlselectionscreen,name='mdlselectionscreen'),
+path('checkutype/',rmseviews.checkutype,name='checkutype'),
+
+
+path('vrsuballocationsave/',rmseviews.vrsuballocationsave,name='vrsuballocationsave'),
+path('vrsuballocationscreen/',rmseviews.vrsuballocationscreen,name='vrsuballocationscreen'),
+path('checkutype1/',rmseviews.checkutype1,name='checkutype1'),
+
+path('showfrequency/',rmseviews.showfrequency,name='showfrequency'),
+path('newfrequency/',rmseviews.newfrequency,name='newfrequency'),
+path('addfrequency/',rmseviews.addfrequency,name='addfrequency'),
+path('edit_frequency/<str:id>/',rmseviews.edit_frequency,name='edit_frequency')
+
+
+
+ 
+

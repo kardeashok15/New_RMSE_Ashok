@@ -1,0 +1,48 @@
+------------------------------------------------------------API Code-------------------------------------------
+class Fetch_message(APIView):
+    objdbops =None
+    def __init__(self):
+        self.objdbops=dbops()
+    def get(self,request):
+        strQ = "SELECT  [Comment_id],FORMAT (resp.[added_on],'hh:mm tt  MMM dd, yyyy') createdt ,[Comment],"
+        strQ+=" concat(u.U_FName,' ',u.U_LName) addedby,upper(concat(left(u.U_FName,1),left(u.U_LName,1))) uinitials,case when resp.[added_by]="+str(request.data['addedby'])+" then 'S' else 'R' end msgcss"
+        strQ+=" from  [VT_User_Discussion] resp,users u"
+        strQ+=" where u.U_AID=resp.[added_by] and [Mdl_Id]='"+request.data['mdl_id']+"'  and utility='"+request.data['utility']+"'  and sub_utility='"+request.data['sub_utility']+"' and chat_data='"+request.data['chat_data']+"'  order by [Comment_id]"
+        print("-----------------------",strQ)
+        tableResult=  self.objdbops.getTable(strQ)  
+        commenthistory= tableResult.to_json(orient='index')
+        return Response({'data':json.loads(commenthistory)}) 
+
+-------------------------------------------------------Frontend Code----------------------------------------------
+
+def ValidationCommentHistory(request):
+    try:
+        mdl_id = request.GET.get('mdl_id', 'False') 
+        utility = request.GET.get('utility','False')
+        sub_utility = request.GET.get('subutility','False')
+        chat_data = request.GET.get('chat_data','False')
+        third_party_api_url = getAPIURL()+'Fetch_message/'
+        if chat_data == 'False':
+            chat_data = ''
+        else:
+            chat_data = chat_data
+        header = {
+        "Content-Type":"application/json",
+        'Authorization': 'Token '+request.session['accessToken']
+        }
+        data_to_get = {
+            'room_id':'',
+            'mdl_id':request.session['vt_mdl'],
+            'utility':utility,
+            'sub_utility':sub_utility,
+            'chat_data':chat_data,
+            'addedby':request.session['uid']
+        }
+        responseget = requests.get(third_party_api_url, data= json.dumps(data_to_get),headers=header)
+        data=responseget.json()
+        print("responseget History Data--------------------------",data['data'])
+        return JsonResponse({'data':data['data']})  
+    except Exception as e:
+        print("error is",e)
+
+

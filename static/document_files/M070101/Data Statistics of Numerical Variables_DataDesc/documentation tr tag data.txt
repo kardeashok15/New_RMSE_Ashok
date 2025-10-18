@@ -1,0 +1,91 @@
+<tr>
+                                    <td><img class="avatar" src="{% static 'Front/dist/assets/svg/svgs/google-docs-icon.svg' %}" alt="Image Description"></td>
+                                    <td>Operating Procedures Documentation
+                                    </td>
+                                    <!-- <td style="padding: 5px 0px;"><input type="text" id="txt_2"
+                                            class="form-control-sm form-control"></td>
+                                    <td style="padding: 10px 10px;">
+                                        <a href="#" onclick="showComment('2')"> <i class="fa fa-comment"
+                                                style="font-size: 12px;color:black;" title="Add comments"></i></a>
+                                        <input type="text" name="txt_2_Comment" id="txt_2_Comment"
+                                            class="form-control-sm form-control" style="display: none;" />
+                                    </td> -->
+                                </tr>
+                                <tr>
+                                    <td><img class="avatar" src="{% static 'Front/dist/assets/svg/svgs/google-docs-icon.svg' %}" alt="Image Description"></td>
+                                    <td>Technical Manual
+                                    </td>
+                                    <!-- <td style="padding: 5px 0px;"><input type="text" id="txt_3"
+                                            class="form-control-sm form-control"></td>
+                                    <td style="padding: 10px 10px;">
+                                        <a href="#" onclick="showComment('3')"> <i class="fa fa-comment"
+                                                style="font-size: 12px;color:black;" title="Add comments"></i></a>
+                                        <input type="text" name="txt_3_Comment" id="txt_3_Comment"
+                                            class="form-control-sm form-control" style="display: none;" />
+                                    </td> -->
+                                </tr>
+                                <tr>
+                                    <td><img class="avatar" src="{% static 'Front/dist/assets/svg/svgs/google-docs-icon.svg' %}" alt="Image Description"></td>
+                                    <td>User Manual
+                                    </td>
+                                    <!-- <td style="padding: 5px 0px;"><input type="text" id="txt_4"
+                                            class="form-control-sm form-control"></td>
+                                    <td style="padding: 10px 10px;">
+                                        <a href="#" onclick="showComment('4')"> <i class="fa fa-comment"
+                                                style="font-size: 12px;color:black;" title="Add comments"></i></a>
+                                        <input type="text" name="txt_4_Comment" id="txt_4_Comment"
+                                            class="form-control-sm form-control" style="display: none;" />
+                                    </td> -->
+                                </tr>
+                                <tr>
+                                    <td><img class="avatar" src="{% static 'Front/dist/assets/svg/svgs/google-docs-icon.svg' %}" alt="Image Description"></td>
+                                    <td>Validation Documentation
+                                    <!-- </td>
+                                    <td style="padding: 5px 0px;"><input type="text" id="txt_5"
+                                            class="form-control-sm form-control"></td>
+                                    <td style="padding: 10px 10px;">
+                                        <a href="#" onclick="showComment('5')"> <i class="fa fa-comment"
+                                                style="font-size: 12px;color:black;" title="Add comments"></i></a>
+                                        <input type="text" name="txt_5_Comment" id="txt_5_Comment"
+                                            class="form-control-sm form-control" style="display: none;" />
+                                    </td> -->
+                                </tr>
+                                <tr>
+                                    <td><img class="avatar" src="{% static 'Front/dist/assets/svg/svgs/google-docs-icon.svg' %}" alt="Image Description"></td>
+                                    <td>Production Policy
+                                    </td>
+                                    <!-- <td style="padding: 5px 0px;"><input type="text" id="txt_6"
+                                            class="form-control-sm form-control"></td>
+                                    <td style="padding: 10px 10px;">
+                                        <a href="#" onclick="showComment('6')"> <i class="fa fa-comment"
+                                                style="font-size: 12px;color:black;" title="Add comments"></i></a>
+                                        <input type="text" name="txt_6_Comment" id="txt_6_Comment"
+                                            class="form-control-sm form-control" style="display: none;" />
+                                    </td> -->
+                                </tr>
+                                <tr>
+                                    <td><img class="avatar" src="{% static 'Front/dist/assets/svg/svgs/google-docs-icon.svg' %}" alt="Image Description"></td>
+                                    <td>Security Policy
+                                    </td>
+                                    <!-- <td style="padding: 5px 0px;"><input type="text" id="txt_7"
+                                            class="form-control-sm form-control"></td>
+                                    <td style="padding: 10px 10px;">
+                                        <a href="#" onclick="showComment('7')"> <i class="fa fa-comment"
+                                                style="font-size: 12px;color:black;" title="Add comments"></i></a>
+                                        <input type="text" name="txt_7_Comment" id="txt_7_Comment"
+                                            class="form-control-sm form-control" style="display: none;" />
+                                    </td> -->
+                                </tr>
+                                <tr>
+                                    <td><img class="avatar" src="{% static 'Front/dist/assets/svg/svgs/google-docs-icon.svg' %}" alt="Image Description"></td>
+                                    <td>Change Control Policy
+                                    </td>
+                                    <!-- <td style="padding: 5px 0px;"><input type="text" id="txt_8"
+                                            class="form-control-sm form-control"></td>
+                                    <td style="padding: 10px 10px;">
+                                        <a href="#" onclick="showComment('8')"> <i class="fa fa-comment"
+                                                style="font-size: 12px;color:black" title="Add comments"></i></a>
+                                        <input type="text" name="txt_8_Comment" id="txt_8_Comment"
+                                            class="form-control-sm form-control" style="display: none;" />
+                                    </td> -->
+                                </tr>

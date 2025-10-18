@@ -1,0 +1,6 @@
+model id,findings id,primary name,Findings Severity,Model risk,Validation element,validation category
+1,101,The quick brown fox jumps over the lazy dog near the riverbank,Medium,Medium,Conceptual and Developmental Soundness,Performance Monitoring
+2,102,Artificial intelligence is transforming the way we live and work every day.,Low,Low,Inputs And Data,Stress Testing and Back Testing
+3,103,Model C,High,High,"Ongoing Monitoring, including Process Verification",Model Calculations
+4,104,Model D,Medium,Medium,Outcomes Analysis and Back-testing,Coding
+5,105,"Lorem ipsum dolor sit amet, consectetur adipiscing elit",Low,Low,Conceptual and Developmental Soundness,Reporting
